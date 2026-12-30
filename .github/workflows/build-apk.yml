@@ -37,7 +37,7 @@ jobs:
         run: |
           mkdir -p ZombieGame/build
           cd ZombieGame
-          godot --headless --export-release "Android" build/ZombieShooter.apk
+          godot --headless --export-debug "Android" build/ZombieShooter.apk
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
