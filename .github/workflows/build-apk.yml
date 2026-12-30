@@ -21,7 +21,8 @@ jobs:
           mkdir -p ~/.local/share/godot/export_templates/4.3.stable
           cd /tmp
           wget -q https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_export_templates.tpz -O templates.tpz
-          unzip -o templates.tpz -d ~/.local/share/godot/export_templates/4.3.stable/ >/dev/null
+          unzip -o templates.tpz -d /tmp/templates_out >/dev/null
+          cp -r /tmp/templates_out/templates/* ~/.local/share/godot/export_templates/4.3.stable/
           ls ~/.local/share/godot/export_templates/4.3.stable/ | head
       - name: Export Android APK
         run: |
