@@ -1,0 +1,62 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/hud.gd" id="1_hud"]
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_hud")
+
+[node name="ScoreLabel" type="Label" parent="."]
+anchor_left = 0.02
+anchor_top = 0.02
+anchor_right = 0.3
+anchor_bottom = 0.06
+offset_right = 20.0
+offset_bottom = 30.0
+theme_override_font_sizes/font_size = 24
+text = "Score: 0"
+
+[node name="HealthBar" type="ProgressBar" parent="."]
+anchor_left = 0.02
+anchor_top = 0.1
+anchor_right = 0.4
+anchor_bottom = 0.18
+offset_right = 20.0
+offset_bottom = 20.0
+min_value = 0.0
+max_value = 100.0
+value = 100.0
+
+[node name="GameOverPanel" type="Control" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Panel" type="PanelContainer" parent="GameOverPanel"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Margin" type="MarginContainer" parent="GameOverPanel/Panel"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="VBox" type="VBoxContainer" parent="GameOverPanel/Panel/Margin"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+alignment = 1
+
+[node name="Label" type="Label" parent="GameOverPanel/Panel/Margin/VBox"]
+text = "Game Over"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 48
+
+[node name="Hint" type="Label" parent="GameOverPanel/Panel/Margin/VBox"]
+text = "To play again, restart the app"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 20
