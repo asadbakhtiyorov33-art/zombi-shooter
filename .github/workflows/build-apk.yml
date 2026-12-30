@@ -16,6 +16,13 @@ jobs:
         with:
           version: 4.3.0
           use-dotnet: false
+      - name: Install export templates
+        run: |
+          mkdir -p ~/.local/share/godot/export_templates/4.3.stable
+          cd /tmp
+          wget -q https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_export_templates.tpz -O templates.tpz
+          unzip -o templates.tpz -d ~/.local/share/godot/export_templates/4.3.stable/ >/dev/null
+          ls ~/.local/share/godot/export_templates/4.3.stable/ | head
       - name: Export Android APK
         run: |
           mkdir -p ZombieGame/build

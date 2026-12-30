@@ -26,7 +26,7 @@ func _process(delta: float) -> void:
 	spawn_timer += delta
 	if spawn_timer >= SPAWN_INTERVAL and zombies_alive < ZOMBIE_MAX:
 		spawn_timer = 0.0
-		spawn_zombie()
+		_spawn_zombie()
 
 func _spawn_zombie() -> void:
 	if zombie_scene == null:
