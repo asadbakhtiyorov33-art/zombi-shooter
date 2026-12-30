@@ -16,7 +16,23 @@ jobs:
         with:
           version: 4.3.0
           use-dotnet: false
-          export-templates: true
+      - name: Install export templates
+        run: |
+          set -e
+          mkdir -p /tmp/tpl
+          cd /tmp/tpl
+          wget -q https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_export_templates.tpz -O templates.tpz
+          unzip -o templates.tpz >/dev/null
+          echo "=== extracted top ==="
+          ls -la
+          echo "=== find apk templates ==="
+          find . -name "android_*.apk" | head
+          DEST="$HOME/.local/share/godot/export_templates/4.3.stable"
+          mkdir -p "$DEST"
+          # Templates may be under templates/ subdir
+          if [ -d templates ]; then cp -r templates/* "$DEST/"; else cp -r * "$DEST/"; fi
+          echo "=== final dest ==="
+          ls "$DEST" | grep -i android
       - name: Export Android APK
         run: |
           mkdir -p ZombieGame/build
